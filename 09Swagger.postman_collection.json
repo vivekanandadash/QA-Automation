@@ -1,0 +1,753 @@
+{
+  "info": {
+    "_postman_id": "9060cf46-7048-4118-8834-ffabaf64d523",
+    "name": "09Swagger",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41761775",
+    "_collection_link": "https://go.postman.co/collection/41761775-9060cf46-7048-4118-8834-ffabaf64d523?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "swagger get req",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+              "protocol": "https",
+              "host": [
+                "fakerestapi",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "Activities"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get all books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakerestapi.azurewebsites.net/api/v1/Books",
+              "protocol": "https",
+              "host": [
+                "fakerestapi",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "Books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Book by Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakerestapi.azurewebsites.net/api/v1/Books/4",
+              "protocol": "https",
+              "host": [
+                "fakerestapi",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "Books",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "curlRequest",
+      "item": [
+        {
+          "name": "CurlRequestToHttpRequest",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "text/plain; v=1.0"
+              }
+            ],
+            "url": {
+              "raw": "https://fakerestapi.azurewebsites.net/api/v1/Books/4",
+              "protocol": "https",
+              "host": [
+                "fakerestapi",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "Books",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "https://fakerestapi.azurewebsites.net/api/v1/Books",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json; v=1.0"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 0,\r\n    \"title\": \"string\",\r\n    \"description\": \"string\",\r\n    \"pageCount\": 0,\r\n    \"excerpt\": \"string\",\r\n    \"publishDate\": \"2026-12-04T12:11:23.448Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://fakerestapi.azurewebsites.net/api/v1/Books",
+              "protocol": "https",
+              "host": [
+                "fakerestapi",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "Books"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pet Store Api",
+      "item": [
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "Create a user",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const firstNames = [\r",
+                      "  \"John\", \"Alice\", \"Michael\", \"Emma\", \"David\",\r",
+                      "  \"Sophia\", \"James\", \"Olivia\", \"Robert\", \"Isabella\",\r",
+                      "  \"William\", \"Mia\", \"Daniel\", \"Charlotte\", \"Benjamin\"\r",
+                      "];\r",
+                      "\r",
+                      "const lastNames = [\r",
+                      "  \"Smith\", \"Johnson\", \"Brown\", \"Wilson\", \"Miller\",\r",
+                      "  \"Davis\", \"Taylor\", \"Anderson\", \"Thomas\", \"Moore\",\r",
+                      "  \"Martin\", \"Jackson\", \"White\", \"Harris\", \"Clark\"\r",
+                      "];\r",
+                      "\r",
+                      "const randomnum = Math.floor(Math.random() * 1000000);\r",
+                      "const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];\r",
+                      "const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];\r",
+                      "const username = `${firstName.toLowerCase()}_${lastName.toLowerCase()}`;\r",
+                      "const email = `${firstName.toLowerCase()+\".\"+lastName.toLocaleLowerCase()}@petstore.com`;\r",
+                      "const password = `password${randomnum*9}`;\r",
+                      "const phone = \"9\" + Math.floor(100000000 + Math.random() * 900000000);\r",
+                      "\r",
+                      "\r",
+                      "// set the user details in varibales\r",
+                      "pm.environment.set(\"id\",randomnum);\r",
+                      "pm.collectionVariables.set(\"username\", username);\r",
+                      "pm.collectionVariables.set(\"firstName\", firstName);\r",
+                      "pm.collectionVariables.set(\"lastName\", lastName);\r",
+                      "pm.collectionVariables.set(\"email\", email);\r",
+                      "pm.collectionVariables.set(\"password\", password);\r",
+                      "pm.collectionVariables.set(\"phone\", phone);\r",
+                      "pm.collectionVariables.set(\"userStatus\", 0);\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "// Log all generated user details\r",
+                      "\r",
+                      "console.log(\"========== USER DETAILS ==========\");\r",
+                      "\r",
+                      "console.log(\"ID: \" + pm.environment.get(\"id\"));\r",
+                      "console.log(\"Username: \" + pm.collectionVariables.get(\"username\"));\r",
+                      "console.log(\"First Name: \" + pm.collectionVariables.get(\"firstName\"));\r",
+                      "console.log(\"Last Name: \" + pm.collectionVariables.get(\"lastName\"));\r",
+                      "console.log(\"Email: \" + pm.collectionVariables.get(\"email\"));\r",
+                      "console.log(\"Password: \" + pm.collectionVariables.get(\"password\"));\r",
+                      "console.log(\"Phone: \" + pm.collectionVariables.get(\"phone\"));\r",
+                      "console.log(\"User Status: \" + pm.collectionVariables.get(\"userStatus\"));\r",
+                      "\r",
+                      "console.log(\"==================================\");\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Verifying the response code is 200\r",
+                      "pm.test(\"Status code is 200\", () => {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"id\": {{id}},\r\n  \"username\": \"{{username}}\",\r\n  \"firstName\": \"{{firstName}}\",\r\n  \"lastName\": \"{{lastName}}\",\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{password}}\",\r\n  \"phone\": \"{{phone}}\",\r\n  \"userStatus\": {{userStatus}}\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/user",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "user"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get User By username",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Validate status code is 200\r",
+                      "pm.test(\"Status code is 200\",  () => {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/user/{{username}}",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "user",
+                    "{{username}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update User By username",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Validate the response status code is 200\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const firstNames = [\r",
+                      "  \"John\", \"Alice\", \"Michael\", \"Emma\", \"David\",\r",
+                      "  \"Sophia\", \"James\", \"Olivia\", \"Robert\", \"Isabella\",\r",
+                      "  \"William\", \"Mia\", \"Daniel\", \"Charlotte\", \"Benjamin\"\r",
+                      "];\r",
+                      "\r",
+                      "const lastNames = [\r",
+                      "  \"Smith\", \"Johnson\", \"Brown\", \"Wilson\", \"Miller\",\r",
+                      "  \"Davis\", \"Taylor\", \"Anderson\", \"Thomas\", \"Moore\",\r",
+                      "  \"Martin\", \"Jackson\", \"White\", \"Harris\", \"Clark\"\r",
+                      "];\r",
+                      "\r",
+                      "const updatefirstName = firstNames[Math.floor(Math.random() * firstNames.length)];\r",
+                      "const updatelastName = lastNames[Math.floor(Math.random() * lastNames.length)];\r",
+                      "const updateusername = `${updatefirstName.toLowerCase()}_${updatelastName.toLowerCase()}`;\r",
+                      "\r",
+                      "pm.variables.set(\"updatefirstName\",updatefirstName);\r",
+                      "pm.variables.set(\"updatelastName\", updatelastName);\r",
+                      "pm.collectionVariables.set(\"updateusername\", updateusername);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"id\": {{id}},\r\n  \"username\": \"{{updateusername}}\",\r\n  \"firstName\": \"{{updatefirstName}}\",\r\n  \"lastName\": \"{{updatelastName}}\",\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{password}}\",\r\n  \"phone\": \"{{phone}}\",\r\n  \"userStatus\": {{userStatus}}\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/user/{{username}}",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "user",
+                    "{{username}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete user by username",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "// Test the response status code is 200\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "// Delete all the  variables used in the request\r",
+                      "pm.environment.unset(\"id\");\r",
+                      "pm.collectionVariables.unset(\"username\");\r",
+                      "pm.collectionVariables.unset(\"updateusername\");\r",
+                      "pm.collectionVariables.unset(\"firstName\");\r",
+                      "pm.collectionVariables.unset(\"lastName\");\r",
+                      "pm.collectionVariables.unset(\"email\");\r",
+                      "pm.collectionVariables.unset(\"password\");\r",
+                      "pm.collectionVariables.unset(\"phone\");\r",
+                      "pm.collectionVariables.unset(\"userStatus\");\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/user/{{updateusername}}",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "user",
+                    "{{updateusername}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "pet_xml_format",
+          "item": [
+            {
+              "name": "Add a new pet to the store",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "// Validate status code is 200\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "// Convert xml resposne to json\r",
+                      "const parseString = require('xml2js').parseString;\r",
+                      "\r",
+                      "parseString(pm.response.text(), { explicitArray: false }, (err, result) => {\r",
+                      "\r",
+                      "    if (err) throw err;\r",
+                      "\r",
+                      "    // Validate pet name\r",
+                      "    pm.test(\"Validate Pet Name\", () => {\r",
+                      "        pm.expect(result.Pet.name).to.eql(\"Lio\");\r",
+                      "    });\r",
+                      "\r",
+                      "    // Validate status\r",
+                      "    pm.test(\"Validate Pet Status\", () => {\r",
+                      "        pm.expect(result.Pet.status).to.eql(\"available\");\r",
+                      "    });\r",
+                      "\r",
+                      "    // Validate pet ID\r",
+                      "   pm.test(\"Validate Pet ID\", () => {\r",
+                      "    pm.expect(result.Pet.id).to.not.be.empty;\r",
+                      "});\r",
+                      "\r",
+                      "// capturing ID as collection variables for future use in chianing requests\r",
+                      "pm.collectionVariables.set(\"petid\",result.Pet.id);\r",
+                      "\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<Pet>\r\n\t<id>0</id>\r\n\t<Category>\r\n\t\t<id>0</id>\r\n\t\t<name>German Shepherd</name>\r\n\t</Category>\r\n\t<name>Lio</name>\r\n\t<photoUrls>\r\n\t\t<photoUrl>string</photoUrl>\r\n\t</photoUrls>\r\n\t<tags>\r\n\t\t<Tag>\r\n\t\t\t<id>0</id>\r\n\t\t\t<name>string</name>\r\n\t\t</Tag>\r\n\t</tags>\r\n\t<status>available</status>\r\n</Pet>",
+                  "options": {
+                    "raw": {
+                      "language": "xml"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/pet",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "pet"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "findPetById",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// validate status code\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "// Convert XML response into JavaScript object\r",
+                      "const parseString = require('xml2js').parseString;\r",
+                      "\r",
+                      "parseString(pm.response.text(), { explicitArray: false }, (err, result) => {\r",
+                      "\r",
+                      "    if (err) throw err;\r",
+                      "    // Validate pet id\r",
+                      "    pm.test(\"Pet id is correct\", function () {\r",
+                      "        pm.expect(result.Pet.id).to.eql(pm.collectionVariables.get(\"petid\"));\r",
+                      "        });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/xml"
+                  }
+                ],
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/pet/{{petid}}",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "pet",
+                    "{{petid}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update an existing Pet Details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Validate the response status code\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "// Convert xml resposne to json\r",
+                      "const parseString = require('xml2js').parseString;\r",
+                      "\r",
+                      "parseString(pm.response.text(), { explicitArray: false }, (err, result) => {\r",
+                      "\r",
+                      "    if (err) throw err;\r",
+                      "\r",
+                      "    // Validate the name as expected from resposne body\r",
+                      "    pm.test(\"Pet name is 'doggie'\", function () {\r",
+                      "        pm.expect(result.Pet.name).to.eql('doggie');\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<Pet>\r\n\t<id>{{petid}}</id>\r\n\t<Category>\r\n\t\t<id>2</id>\r\n\t\t<name>string</name>\r\n\t</Category>\r\n\t<name>doggie</name>\r\n\t<photoUrls>\r\n\t\t<photoUrl>string</photoUrl>\r\n\t</photoUrls>\r\n\t<tags>\r\n\t\t<Tag>\r\n\t\t\t<id>0</id>\r\n\t\t\t<name>string</name>\r\n\t\t</Tag>\r\n\t</tags>\r\n\t<status>available</status>\r\n</Pet>",
+                  "options": {
+                    "raw": {
+                      "language": "xml"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/pet/",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "pet",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete a pet by id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// validate status code\r",
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "// Unset the collectionVariables\r",
+                      "pm.collectionVariables.unset(\"petid\");"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "value",
+                      "value": "special-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "key",
+                      "value": "api_key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "query",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "api_key",
+                    "value": "special-key"
+                  }
+                ],
+                "url": {
+                  "raw": "https://petstore.swagger.io/v2/pet/{{petid}}",
+                  "protocol": "https",
+                  "host": [
+                    "petstore",
+                    "swagger",
+                    "io"
+                  ],
+                  "path": [
+                    "v2",
+                    "pet",
+                    "{{petid}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "Here we implement how we can send xml format of body and get response in xml format"
+        }
+      ]
+    }
+  ]
+}
